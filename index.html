@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xakep_2035 | Roblox Стример & Девелопер Студиясы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#05060b',
+                        panel: '#0b0e17',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Негізгі киберпанк фоны */
+        body {
+            background-color: #05060b;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(255, 0, 127, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(0, 255, 102, 0.08) 0%, transparent 50%);
+        }
+
+        /* Кибер-тор (Grid) фоны */
+        .cyber-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Кемпірқосақ неон айдаһарлардың жиек анимациясы */
+        @keyframes rainbow-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .dragon-neon-border {
+            background: linear-gradient(120deg, #00f3ff, #00ff66, #ffd700, #ff007f, #9d00ff, #00f3ff);
+            background-size: 300% 300%;
+            animation: rainbow-flow 5s ease infinite;
+        }
+
+        /* Glitch / Неон атау эффектісі */
+        .text-rainbow-glow {
+            background: linear-gradient(90deg, #00f3ff, #00ff66, #ffd700, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.35));
+        }
+
+        /* Шыны панельдер */
+        .glass-panel {
+            background: rgba(11, 14, 23, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        /* Аватардың мониторлар артында жеңіл тыныс алу қозғалысы */
+        @keyframes studio-breathe {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.015); }
+        }
+        .avatar-seated {
+            animation: studio-breathe 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.45)) drop-shadow(0 0 22px rgba(255, 0, 127, 0.35));
+        }
+
+        /* Үш монитор перспективасы және неон сәулесі */
+        .monitor-left {
+            transform: perspective(650px) rotateY(18deg);
+            transform-origin: right center;
+            box-shadow: -6px 8px 25px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 255, 102, 0.25);
+        }
+        .monitor-center {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 243, 255, 0.35);
+        }
+        .monitor-right {
+            transform: perspective(650px) rotateY(-18deg);
+            transform-origin: left center;
+            box-shadow: 6px 8px 25px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 0, 127, 0.25);
+        }
+
+        /* Экран ішіндегі CRT scanline жолақтары */
+        .crt-lines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.32) 50%
+            );
+            background-size: 100% 3px;
+        }
+
+        /* Сол жақ терминалдағы кодтың үздіксіз жоғары жылжуы */
+        @keyframes scroll-terminal {
+            0% { transform: translateY(0%); }
+            100% { transform: translateY(-50%); }
+        }
+        .terminal-scroll {
+            animation: scroll-terminal 9s linear infinite;
+        }
+
+        /* Пернетақта пернелерінің кезекпен басылу анимациясы */
+        @keyframes key-press {
+            0%, 100% { opacity: 0.45; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(1px); box-shadow: 0 0 8px currentColor; }
+        }
+        .key-1 { animation: key-press 0.7s infinite 0.1s; }
+        .key-2 { animation: key-press 0.6s infinite 0.3s; }
+        .key-3 { animation: key-press 0.8s infinite 0.5s; }
+        .key-4 { animation: key-press 0.65s infinite 0.2s; }
+
+        /* Әлеуметтік арна батырмалары */
+        .social-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .social-card:hover {
+            transform: translateY(-2px);
+        }
+        .card-telegram {
+            background: linear-gradient(135deg, rgba(0, 136, 204, 0.24) 0%, rgba(0, 243, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 243, 255, 0.14);
+        }
+        .card-telegram:hover {
+            border-color: #00f3ff;
+            box-shadow: 0 8px 30px rgba(0, 243, 255, 0.35);
+        }
+        .card-whatsapp {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.22) 0%, rgba(0, 255, 102, 0.09) 100%);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 255, 102, 0.14);
+        }
+        .card-whatsapp:hover {
+            border-color: #00ff66;
+            box-shadow: 0 8px 30px rgba(0, 255, 102, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-400 selection:text-black">
+
+    <!-- Фондағы кибер тор және матрица бөлшектері -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+    <canvas id="bgParticles" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Toast хабарлама -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="glass-panel border border-cyan-400/70 px-5 py-3 rounded-2xl shadow-[0_0_25px_rgba(0,243,255,0.4)] flex items-center gap-2.5 whitespace-nowrap">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="toastMessage" class="text-xs sm:text-sm font-mono font-semibold text-white">Сілтеме көшірілді!</span>
+        </div>
+    </div>
+
+    <!-- Жоғарғы Мәзір (Header) -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-4 pt-4 pb-2">
+        <nav class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-2 shadow-lg">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-xl dragon-neon-border p-[2px]">
+                    <div class="w-full h-full bg-void rounded-[10px] flex items-center justify-center font-cyber font-black text-sm text-cyan-400">
+                        X35
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-cyber font-bold text-base sm:text-lg tracking-wider text-white leading-none">
+                            xakep_2035
+                        </span>
+                        <span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-[10px] font-cyber font-bold text-red-400 inline-flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                            LIVE STREAMER
+                        </span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] font-mono text-gray-400 mt-1 truncate">
+                        ROBLOX ID: <span id="navUserId" class="text-cyan-400">7103646402</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Монитор режимін ауыстыру батырмасы -->
+            <button onclick="switchStudioMode()" class="shrink-0 flex items-center gap-1.5 bg-white/5 hover:bg-cyan-500/20 active:scale-95 border border-white/15 hover:border-cyan-400/60 px-3 py-2 rounded-xl text-xs font-mono text-cyan-300 transition-all cursor-pointer" title="Мониторлардағы кодты ауыстыру">
+                <span>⚡ Режим</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Негізгі Мазмұн -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-4 py-3 flex-1 flex flex-col gap-5">
+
+        <!-- 1. БАСТЫ КИБЕРПАНК СТУДИЯ (3 МОНИТОР + АРТЫНДА КОД ЖАЗЫП ОТЫРҒАН СКИН) -->
+        <section class="glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+            <!-- Жоғарғы кемпірқосақ неон жолақ -->
+            <div class="absolute top-0 left-0 right-0 h-1 dragon-neon-border"></div>
+
+            <!-- Жоғарғы статус жолы -->
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2">
+                <span class="text-emerald-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    DEV STUDIO // 3-MONITOR RIG
+                </span>
+                <span id="studioModeLabel" class="px-2.5 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
+                    LUA + PYTHON MODE
+                </span>
+            </div>
+
+            <!-- 3-МОНИТОРЛЫ СТУДИЯ САХНАСЫ -->
+            <div class="relative w-full h-[315px] sm:h-[350px] flex flex-col items-center justify-end select-none mt-1">
+                
+                <!-- Артқы RGB айдаһарлардың неон сәулесі -->
+                <div class="absolute top-4 w-64 h-64 rounded-full bg-gradient-to-tr from-cyan-500/25 via-purple-600/25 to-rose-500/25 blur-3xl pointer-events-none"></div>
+
+                <!-- СЕНІҢ ROBLOX АВАТАРЫҢ (Мониторлардың артында отырып код жазып жатқан қалыпта) -->
+                <!-- Төменгі бөлігі мен қол бұлғауы сол/оң мониторлар мен үстелдің артына табиғи түрде жасырылған -->
+                <div class="absolute top-0 sm:top-1 z-10 w-[235px] sm:w-[265px] h-[255px] sm:h-[285px] flex items-start justify-center overflow-hidden pointer-events-none">
+                    <!-- Жүктелу индикаторы -->
+                    <div id="avatarSpinner" class="mt-14 flex flex-col items-center gap-2">
+                        <div class="w-8 h-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin"></div>
+                        <span class="text-[10px] font-mono text-cyan-300">Аватар жүктелуде...</span>
+                    </div>
+                    <img 
+                        id="robloxStudioAvatar"
+                        alt="xakep_2035 Roblox Скині"
+                        class="w-full h-full object-contain object-top avatar-seated opacity-0 transition-opacity duration-500 scale-110"
+                    >
+                </div>
+
+                <!-- АЛДЫҢҒЫ ҚАТАР: ҮШ НЕОН МОНИТОР (z-20 — аватардың қол бұлғаған бөлігін жауып тұрады) -->
+                <div class="relative z-20 w-full max-w-[540px] flex items-end justify-center gap-1 sm:gap-2 px-1 mb-1">
+                    
+                    <!-- 1. СОЛ ЖАҚ МОНИТОР (Termux / Python Terminal) -->
+                    <div class="monitor-left w-[30%] h-[112px] sm:h-[132px] bg-[#040806] border-2 border-emerald-400/80 rounded-xl p-1.5 sm:p-2 flex flex-col justify-between overflow-hidden relative">
+                        <div class="absolute inset-0 crt-lines pointer-events-none z-10"></div>
+                        <div class="flex items-center justify-between border-b border-emerald-500/30 pb-1">
+                            <span class="text-[8px] sm:text-[9px] font-mono text-emerald-400 font-bold truncate">xakep_2035@kali:~$</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        </div>
+                        <div class="flex-1 overflow-hidden relative my-1">
+                            <div id="leftMonitorCode" class="terminal-scroll font-mono text-[7px] sm:text-[8px] leading-tight text-emerald-300 space-y-1">
+                                <p>$ python3 gemini_bot.py</p>
+                                <p class="text-cyan-300">[OK] Webhook active</p>
+                                <p>$ nmap -sV 10.0.2035.1</p>
+                                <p class="text-amber-300">PORT 8080/tcp OPEN</p>
+                                <p>$ termux-wake-lock</p>
+                                <p class="text-emerald-400">Compiling exploit.lua...</p>
+                                <p class="text-pink-400">Bypass: 100% [DONE]</p>
+                                <p>$ python3 gemini_bot.py</p>
+                                <p class="text-cyan-300">[OK] Webhook active</p>
+                                <p>$ nmap -sV 10.0.2035.1</p>
+                                <p class="text-amber-300">PORT 8080/tcp OPEN</p>
+                                <p>$ termux-wake-lock</p>
+                                <p class="text-emerald-400">Compiling exploit.lua...</p>
+                            </div>
+                        </div>
+                        <div class="h-1 w-full bg-emerald-500/20 rounded-full overflow-hidden">
+                            <div class="h-full w-4/5 bg-emerald-400"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. ОРТАҢҒЫ БАСТЫ МОНИТОР (Roblox Lua / X-GEMINI IDE) -->
+                    <div class="monitor-center w-[40%] h-[126px] sm:h-[148px] bg-[#060913] border-2 border-cyan-400 rounded-xl p-2 sm:p-2.5 flex flex-col justify-between overflow-hidden relative">
+                        <div class="absolute inset-0 crt-lines pointer-events-none z-10"></div>
+                        <!-- IDE тақырып жолағы -->
+                        <div class="flex items-center justify-between border-b border-cyan-500/30 pb-1">
+                            <div class="flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span id="centerMonitorTitle" class="text-[8px] sm:text-[9px] font-cyber font-bold text-cyan-300 tracking-wider">
+                                X-GEMINI HUB.lua
+                            </span>
+                        </div>
+                        <!-- Тірі жазылып жатқан код -->
+                        <pre id="centerMonitorCode" class="font-mono text-[7.5px] sm:text-[9px] leading-snug text-gray-200 overflow-hidden my-auto"><span class="text-pink-400">local</span> Plr = game:GetService(<span class="text-amber-300">"Players"</span>)
+<span class="text-pink-400">local</span> Hub = <span class="text-cyan-300">require</span>(Xakep2035)
+<span class="text-pink-400">function</span> <span class="text-emerald-300">StartStream</span>()
+  Hub:Inject(<span class="text-amber-300">"ID:7103646402"</span>)
+  <span class="text-cyan-400">return</span> <span class="text-purple-300">true</span> <span class="animate-pulse">▊</span>
+<span class="text-pink-400">end</span></pre>
+                        <!-- Төменгі статус жолағы -->
+                        <div class="flex items-center justify-between text-[7px] sm:text-[8px] font-mono bg-cyan-500/15 px-1.5 py-0.5 rounded text-cyan-300">
+                            <span>UTF-8 • LUAU</span>
+                            <span class="text-emerald-400">● READY</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. ОҢ ЖАҚ МОНИТОР (Live Stream & System Radar) -->
+                    <div class="monitor-right w-[30%] h-[112px] sm:h-[132px] bg-[#0c050d] border-2 border-pink-500/80 rounded-xl p-1.5 sm:p-2 flex flex-col justify-between overflow-hidden relative">
+                        <div class="absolute inset-0 crt-lines pointer-events-none z-10"></div>
+                        <div class="flex items-center justify-between border-b border-pink-500/30 pb-1">
+                            <span class="text-[8px] sm:text-[9px] font-cyber font-bold text-rose-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                                ON AIR
+                            </span>
+                            <span class="text-[8px] font-mono text-pink-300">120 FPS</span>
+                        </div>
+                        <!-- Стрим толқындары мен көрсеткіштер -->
+                        <div class="my-auto space-y-1.5">
+                            <div>
+                                <div class="flex justify-between text-[7px] font-mono text-gray-300">
+                                    <span>STREAM</span>
+                                    <span class="text-cyan-300">1080p60</span>
+                                </div>
+                                <div class="h-1 bg-white/10 rounded-full overflow-hidden mt-0.5">
+                                    <div class="h-full w-11/12 bg-gradient-to-r from-pink-500 to-cyan-400 animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[7px] font-mono text-gray-300">
+                                    <span>SCRIPT ENGINE</span>
+                                    <span class="text-emerald-400">99.8%</span>
+                                </div>
+                                <div class="h-1 bg-white/10 rounded-full overflow-hidden mt-0.5">
+                                    <div class="h-full w-full bg-emerald-400"></div>
+                                </div>
+                            </div>
+                            <!-- Дыбыс эквалайзер жолақтары -->
+                            <div class="flex items-end justify-between gap-0.5 h-4 pt-1">
+                                <span class="w-full bg-cyan-400 h-2 animate-pulse"></span>
+                                <span class="w-full bg-pink-500 h-4 animate-bounce"></span>
+                                <span class="w-full bg-emerald-400 h-3 animate-pulse"></span>
+                                <span class="w-full bg-amber-400 h-4 animate-bounce"></span>
+                                <span class="w-full bg-purple-500 h-2.5 animate-pulse"></span>
+                                <span class="w-full bg-cyan-400 h-3.5 animate-bounce"></span>
+                            </div>
+                        </div>
+                        <div class="text-[7px] font-mono text-pink-300/90 text-right truncate">
+                            CHAT: ACTIVE
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ҮСТЕЛ БЕТІ ЖӘНЕ ЖАРҚЫРАҒАН RGB ПЕРНЕТАҚТА МЕН ТЫШҚАН (z-30) -->
+                <div class="relative z-30 w-full max-w-[520px] flex flex-col items-center">
+                    <!-- Монитор тұғырлары -->
+                    <div class="w-3/4 flex justify-around -mb-0.5">
+                        <div class="w-6 h-2 bg-gray-800 border-x border-emerald-400/50"></div>
+                        <div class="w-10 h-2.5 bg-gray-800 border-x border-cyan-400/70"></div>
+                        <div class="w-6 h-2 bg-gray-800 border-x border-pink-500/50"></div>
+                    </div>
+
+                    <!-- Киберпанк үстел панелі -->
+                    <div class="w-full bg-gradient-to-b from-[#111625] to-[#070911] border-t-2 border-cyan-400/70 rounded-2xl px-4 py-2.5 shadow-[0_-5px_25px_rgba(0,243,255,0.2)] flex items-center justify-center gap-4">
+                        <!-- Механикалық RGB пернетақта (батырмалары басылып жатыр) -->
+                        <div class="bg-black/80 border border-white/15 rounded-lg p-1.5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                            <div class="grid grid-cols-10 gap-1">
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-cyan-400 text-cyan-400 key-1"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-emerald-400 text-emerald-400 key-2"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-pink-500 text-pink-500 key-3"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-amber-400 text-amber-400 key-4"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-purple-400 text-purple-400 key-1"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-cyan-400 text-cyan-400 key-3"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-emerald-400 text-emerald-400 key-2"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-pink-500 text-pink-500 key-4"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-amber-400 text-amber-400 key-1"></span>
+                                <span class="w-2.5 sm:w-3.5 h-1.5 rounded-[2px] bg-cyan-400 text-cyan-400 key-2"></span>
+                            </div>
+                            <div class="grid grid-cols-8 gap-1 mt-1">
+                                <span class="w-3 sm:w-4 h-1.5 rounded-[2px] bg-purple-400 text-purple-400 key-2"></span>
+                                <span class="w-3 sm:w-4 h-1.5 rounded-[2px] bg-cyan-400 text-cyan-400 key-4"></span>
+                                <span class="col-span-4 h-1.5 rounded-[2px] dragon-neon-border"></span>
+                                <span class="w-3 sm:w-4 h-1.5 rounded-[2px] bg-pink-500 text-pink-500 key-1"></span>
+                                <span class="w-3 sm:w-4 h-1.5 rounded-[2px] bg-emerald-400 text-emerald-400 key-3"></span>
+                            </div>
+                        </div>
+
+                        <!-- RGB Ойын тышқаны (Mouse) -->
+                        <div class="w-5 h-8 rounded-full bg-black border border-pink-500/80 shadow-[0_0_12px_rgba(255,0,127,0.45)] flex flex-col items-center pt-1.5">
+                            <span class="w-1 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Стримердің Басты Атауы мен Сипаттамасы -->
+            <div class="text-center mt-5">
+                <h1 class="font-cyber font-black text-3xl sm:text-4xl tracking-wider">
+                    <span class="text-rainbow-glow">xakep_2035</span>
+                </h1>
+                <p class="font-cyber text-[11px] sm:text-xs font-bold tracking-widest text-cyan-300 mt-1.5 uppercase">
+                    ROBLOX STREAMER // LUA & PYTHON DEVELOPER
+                </p>
+                <p class="text-gray-300 text-xs sm:text-sm mt-2 max-w-md mx-auto leading-relaxed">
+                    Тікелей эфирлер, эксклюзивті Roblox скрипттер, Telegram боттар және заманауи кибер-жобалар орталығы.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. РЕСМИ АРНАЛАР МЕН БАЙЛАНЫС (TELEGRAM & WHATSAPP) -->
+        <section class="flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="font-cyber text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-400">
+                    Ресми Арналарға Өту
+                </h2>
+                <span class="text-[11px] font-mono text-emerald-400">● ТІКЕЛЕЙ СІЛТЕМЕЛЕР</span>
+            </div>
+
+            <!-- 1. TELEGRAM BOT / КАНАЛ -->
+            <div class="social-card card-telegram rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
+                <a href="https://t.me/x_gemini_official_bot" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 group">
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#0088cc]/30 border border-cyan-400/50 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-cyber font-bold text-white text-xs sm:text-sm tracking-wide group-hover:text-cyan-300 transition-colors truncate">
+                            TELEGRAM BOT / КАНАЛ
+                        </h3>
+                        <p class="text-xs text-cyan-100/80 mt-0.5 truncate">
+                            Скрипттер, жаңалықтар және тікелей байланыс
+                        </p>
+                    </div>
+                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="copyLink('https://t.me/x_gemini_official_bot')" class="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-400/20 border border-white/15 hover:border-cyan-400/60 text-cyan-300 transition-all cursor-pointer" title="Сілтемені көшіру">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    <a href="https://t.me/x_gemini_official_bot" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-cyan-400/20 hover:bg-cyan-400 border border-cyan-400/50 text-cyan-300 hover:text-black font-cyber text-xs font-bold tracking-wider transition-all">
+                        ӨТУ
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. WHATSAPP КАНАЛ -->
+            <div class="social-card card-whatsapp rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2">
+                <a href="https://whatsapp.com/channel/0029Vb8tWEN1XquewJvAx32r" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 group">
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#25D366]/25 border border-emerald-400/50 flex items-center justify-center text-emerald-300 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-cyber font-bold text-white text-xs sm:text-sm tracking-wide group-hover:text-emerald-300 transition-colors truncate">
+                            WHATSAPP КАНАЛ
+                        </h3>
+                        <p class="text-xs text-emerald-100/80 mt-0.5 truncate">
+                            Стрим анонстары мен эксклюзивті посттар
+                        </p>
+                    </div>
+                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="copyLink('https://whatsapp.com/channel/0029Vb8tWEN1XquewJvAx32r')" class="p-2.5 rounded-xl bg-white/5 hover:bg-emerald-400/20 border border-white/15 hover:border-emerald-400/60 text-emerald-300 transition-all cursor-pointer" title="Сілтемені көшіру">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    <a href="https://whatsapp.com/channel/0029Vb8tWEN1XquewJvAx32r" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400 border border-emerald-400/50 text-emerald-300 hover:text-black font-cyber text-xs font-bold tracking-wider transition-all">
+                        КІРУ
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. ROBLOX ПРОФИЛЬ / ДОС БОЛУ ЖӘНЕ ОЙЫНҒА КІРУ -->
+            <div class="social-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-2 bg-gradient-to-r from-purple-900/25 via-indigo-900/20 to-pink-900/25 border border-purple-400/40 shadow-[0_4px_20px_rgba(157,0,255,0.16)] hover:border-purple-400 hover:shadow-[0_8px_30px_rgba(157,0,255,0.35)]">
+                <a href="https://www.roblox.com/users/7103646402/profile" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 group">
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-purple-500/25 border border-purple-400/50 flex items-center justify-center text-purple-300 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-cyber font-bold text-white text-xs sm:text-sm tracking-wide group-hover:text-purple-300 transition-colors truncate">
+                            ROBLOX ПРОФИЛЬ & ДОС БОЛУ
+                        </h3>
+                        <p class="text-xs text-purple-100/80 mt-0.5 truncate">
+                            ID: 7103646402 • Тікелей ойынға қосылу және дос жіберу
+                        </p>
+                    </div>
+                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="copyLink('https://www.roblox.com/users/7103646402/profile')" class="p-2.5 rounded-xl bg-white/5 hover:bg-purple-400/20 border border-white/15 hover:border-purple-400/60 text-purple-300 transition-all cursor-pointer" title="Профиль сілтемесін көшіру">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    <a href="https://www.roblox.com/users/7103646402/profile" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-purple-500/25 hover:bg-purple-400 border border-purple-400/50 text-purple-200 hover:text-black font-cyber text-xs font-bold tracking-wider transition-all">
+                        ҚОСЫЛУ
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ЖҰМЫС БАҒЫТТАРЫ (3 КАРТОЧКА) -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-panel rounded-2xl p-4 hover:border-cyan-400/50 transition-all">
+                <div class="text-xl mb-2">🎮</div>
+                <h3 class="font-cyber font-bold text-white text-xs sm:text-sm">ROBLOX СТРИМДЕР</h3>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                    Тікелей эфирлер, көрермендермен бірге ойындар мен челлендждер.
+                </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 hover:border-emerald-400/50 transition-all">
+                <div class="text-xl mb-2">⚡</div>
+                <h3 class="font-cyber font-bold text-white text-xs sm:text-sm">LUA СКРИПТТЕР</h3>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                    Жеке GUI хабтар, автоматтандыру және ойын механикалары.
+                </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 hover:border-pink-400/50 transition-all">
+                <div class="text-xl mb-2">🤖</div>
+                <h3 class="font-cyber font-bold text-white text-xs sm:text-sm">PYTHON & ВЕБ</h3>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                    Telegram боттар, Termux құралдары және неон веб-сайттар.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Төменгі бөлік (Footer) -->
+    <footer class="relative z-10 w-full max-w-2xl mx-auto px-4 py-5 text-center">
+        <p class="text-xs text-gray-500 font-mono">
+            © 2026 <span class="text-gray-300 font-semibold">xakep_2035</span> • ROBLOX ID: 7103646402
+        </p>
+    </footer>
+
+    <!-- JavaScript Логикасы -->
+    <script>
+        const ROBLOX_USER_ID = "7103646402";
+
+        // 1. Roblox Thumbnails API арқылы аватарыңды лезде жүктеу (2.5 секундтық жылдам тайм-аут + резерв)
+        async function initStudioAvatar() {
+            const img = document.getElementById("robloxStudioAvatar");
+            const spinner = document.getElementById("avatarSpinner");
+
+            // Алдымен резервтік скиннің лезде дайын тұруын қамтамасыз етеміз (спиннер ешқашан 2 минут тұрмайды)
+            const fallbackTimer = setTimeout(() => {
+                if (img.classList.contains("opacity-0")) {
+                    renderFallbackDragonAvatar(img, spinner);
+                }
+            }, 2500);
+
+            const apiTarget = `https://thumbnails.roblox.com/v1/users/avatar?userIds=${ROBLOX_USER_ID}&size=420x420&format=Png&isCircular=false`;
+            const sources = [
+                `https://thumbnails.roproxy.com/v1/users/avatar?userIds=${ROBLOX_USER_ID}&size=420x420&format=Png&isCircular=false`,
+                `https://corsproxy.io/?${encodeURIComponent(apiTarget)}`,
+                apiTarget
+            ];
+
+            for (const url of sources) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 1800);
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+
+                    if (!res.ok) continue;
+                    const json = await res.json();
+                    if (json && json.data && json.data[0] && json.data[0].imageUrl) {
+                        const realUrl = json.data[0].imageUrl;
+                        const testImg = new Image();
+                        testImg.onload = () => {
+                            clearTimeout(fallbackTimer);
+                            spinner.classList.add("hidden");
+                            img.src = realUrl;
+                            img.classList.remove("opacity-0");
+                            img.classList.add("opacity-100");
+                        };
+                        testImg.src = realUrl;
+                        return;
+                    }
+                } catch (e) {
+                    continue;
+                }
+            }
+        }
+
+        // Резервтік векторлық аватар (Bacon шаш + Man face + RGB айдаһарлар)
+        function renderFallbackDragonAvatar(img, spinner) {
+            spinner.classList.add("hidden");
+            img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+                    <defs>
+                        <linearGradient id="rgb" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f3ff"/>
+                            <stop offset="35%" stop-color="#00ff66"/>
+                            <stop offset="70%" stop-color="#ffd700"/>
+                            <stop offset="100%" stop-color="#ff007f"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Артқы RGB айдаһар қанаттары мен бастары -->
+                    <path d="M55 150 L25 110 L65 120 L40 85 L95 115 Z" fill="#090d16" stroke="url(#rgb)" stroke-width="3.5"/>
+                    <path d="M265 150 L295 110 L255 120 L280 85 L225 115 Z" fill="#090d16" stroke="url(#rgb)" stroke-width="3.5"/>
+                    <circle cx="52" cy="118" r="3" fill="#00ff66"/>
+                    <circle cx="268" cy="118" r="3" fill="#00ff66"/>
+                    <!-- Денесі (қара күрте + көк жейде) -->
+                    <rect x="108" y="148" width="104" height="120" rx="14" fill="#111827" stroke="url(#rgb)" stroke-width="2.5"/>
+                    <rect x="140" y="148" width="40" height="120" fill="#0284c7"/>
+                    <!-- Басы және Bacon шаш -->
+                    <rect x="122" y="64" width="76" height="76" rx="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                    <path d="M116 74 Q160 35 204 74 L198 52 Q160 28 122 52 Z" fill="#92400e"/>
+                    <!-- Man face -->
+                    <circle cx="145" cy="96" r="4" fill="#0f172a"/>
+                    <circle cx="175" cy="96" r="4" fill="#0f172a"/>
+                    <path d="M145 115 Q160 123 176 113" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            `);
+            img.classList.remove("opacity-0");
+            img.classList.add("opacity-100");
+        }
+
+        // 2. Үш монитордағы кодтарды ауыстыру (Lua/Python <-> Stream/Cyber)
+        let modeIndex = 0;
+        const studioModes = [
+            {
+                label: "LUA + PYTHON MODE",
+                title: "X-GEMINI HUB.lua",
+                code: `<span class="text-pink-400">local</span> Plr = game:GetService(<span class="text-amber-300">"Players"</span>)\n<span class="text-pink-400">local</span> Hub = <span class="text-cyan-300">require</span>(Xakep2035)\n<span class="text-pink-400">function</span> <span class="text-emerald-300">StartStream</span>()\n  Hub:Inject(<span class="text-amber-300">"ID:7103646402"</span>)\n  <span class="text-cyan-400">return</span> <span class="text-purple-300">true</span> <span class="animate-pulse">▊</span>\n<span class="text-pink-400">end</span>`
+            },
+            {
+                label: "TELEGRAM BOT ENGINE",
+                title: "x_gemini_bot.py",
+                code: `<span class="text-pink-400">import</span> asyncio\n<span class="text-pink-400">from</span> aiogram <span class="text-pink-400">import</span> Bot, Dispatcher\nbot = Bot(token=<span class="text-amber-300">"X_GEMINI_2035"</span>)\n<span class="text-cyan-300">@dp.message()</span>\n<span class="text-pink-400">async def</span> <span class="text-emerald-300">live_alert</span>(msg):\n  <span class="text-pink-400">await</span> msg.answer(<span class="text-amber-300">"Стрим басталды!"</span>) <span class="animate-pulse">▊</span>`
+            },
+            {
+                label: "ROBLOX LIVE SERVER",
+                title: "StreamOverlay.luau",
+                code: `<span class="text-pink-400">local</span> Run = game:GetService(<span class="text-amber-300">"RunService"</span>)\n<span class="text-pink-400">local</span> DragonAura = <span class="text-cyan-300">Color3.fromHSV</span>(0.5, 1, 1)\nRun.Heartbeat:<span class="text-emerald-300">Connect</span>(<span class="text-pink-400">function</span>(dt)\n  Studio.NeonGlow = DragonAura\n  <span class="text-gray-400">-- xakep_2035 ON AIR</span> <span class="animate-pulse">▊</span>\n<span class="text-pink-400">end</span>)`
+            }
+        ];
+
+        function switchStudioMode() {
+            modeIndex = (modeIndex + 1) % studioModes.length;
+            const current = studioModes[modeIndex];
+            document.getElementById("studioModeLabel").textContent = current.label;
+            document.getElementById("centerMonitorTitle").textContent = current.title;
+            document.getElementById("centerMonitorCode").innerHTML = current.code;
+            showToast(`Режим ауысты: ${current.label}`);
+        }
+
+        // 3. Сілтемені көшіру және Toast көрсету
+        function copyLink(url) {
+            const temp = document.createElement("textarea");
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Сілтеме көшірілді!");
+            } catch (e) {
+                showToast(url);
+            }
+            document.body.removeChild(temp);
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = text;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 2400);
+        }
+
+        // 4. Фондағы неон матрица бөлшектері
+        const canvas = document.getElementById("bgParticles");
+        const ctx = canvas.getContext("2d");
+        let dots = [];
+        const palette = ["#00f3ff", "#00ff66", "#ff007f", "#ffd700"];
+
+        function resizeBg() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeBg);
+        resizeBg();
+
+        for (let i = 0; i < 24; i++) {
+            dots.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                color: palette[Math.floor(Math.random() * palette.length)]
+            });
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            dots.forEach(d => {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = d.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = d.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateBg);
+        }
+
+        window.onload = function() {
+            animateBg();
+            initStudioAvatar();
+        };
+    </script>
+</body>
+</html>
